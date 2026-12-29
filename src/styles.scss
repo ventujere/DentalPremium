@@ -1,0 +1,90 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: $blue-deep;
+  background: $paper;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0 0 .6em;
+  letter-spacing: -.01em;
+}
+h1, h2 { font-family: $font-serif; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3rem); }
+h3 { font-size: 1.45rem; }
+p  { margin: 0 0 1em; max-width: 62ch; }
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 3px solid $green; outline-offset: 3px; border-radius: 6px; }
+::selection { background: $blue; color: $white; }
+
+.container { @include container; }
+.section { @include section-space; position: relative; scroll-margin-top: $header-h; }
+
+// ---------- Botones ----------
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  font: 700 1.05rem/1 $font-display;
+  padding: 1rem 1.9rem;
+  border-radius: $radius-pill;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .25s, background .25s, color .25s;
+
+  &:hover { transform: translateY(-3px) scale(1.03); }
+  &:active { transform: scale(.97); }
+
+  &--primary { background: $blue; color: $white; box-shadow: $shadow-pop; &:hover { background: $blue-dark; } }
+  &--green   { background: $green; color: $blue-deep; &:hover { background: $green-dark; color: $white; } }
+  &--ghost   { background: transparent; color: $blue-deep; border-color: rgba($blue, .45); &:hover { background: $blue-mist; } }
+}
+
+// ---------- Revelado al hacer scroll (usado solo en momentos clave) ----------
+.reveal {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  &.is-visible { opacity: 1; transform: none; }
+}
+
+@include reduced-motion {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+
+// Cursor personalizado solo en dispositivos con mouse
+@media (hover: hover) and (pointer: fine) {
+  body.has-tooth-cursor, body.has-tooth-cursor a, body.has-tooth-cursor button { cursor: none; }
+}
+
+// Partículas "diente" que salen al hacer clic (las crea CursorComponent en <body>)
+.tooth-burst {
+  position: fixed; z-index: 9998; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  pointer-events: none; background: var(--c);
+  clip-path: path('M7 1C4-.5 1 1.500 1.700 5c.3 2.300 1.400 3.400 1.700 6.500.2 1.700 1.500 2 1.900.3.400-1.700 1-2.500 1.700-2.500s1.300.8 1.700 2.500c.4 1.700 1.700 1.400 1.900-.3.300-3.100 1.400-4.200 1.700-6.500C13 1.500 10-.5 7 1Z');
+  animation: tooth-burst .7s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+@keyframes tooth-burst {
+  from { transform: translate(0, 0) scale(.4) rotate(0); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(160deg); opacity: 0; }
+}
+
+body.intro-open { overflow: hidden; }

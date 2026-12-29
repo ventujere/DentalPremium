@@ -1,0 +1,16 @@
+:host { --mx: 0; --my: 0; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.layer { position: absolute; inset: 0; }
+
+.tooth {
+  position: absolute;
+  opacity: .28;
+  translate: calc(var(--mx) * var(--depth) * 1px) calc(var(--my) * var(--depth) * 1px);
+  transition: translate .6s cubic-bezier(.2, .8, .2, 1);
+  rotate: var(--rot);
+  animation: drift 11s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-22px) rotate(8deg); }
+}

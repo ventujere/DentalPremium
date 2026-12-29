@@ -1,0 +1,302 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.guarantee {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  // Fondo claro con textura sutil de puntos y degradado suave de la marca
+  background-color: $paper;
+  background-image:
+    radial-gradient(rgba($blue, .1) 1px, transparent 1px),
+    linear-gradient(135deg, rgba($blue-mist, .95) 0%, $paper 52%, rgba($green-mist, .88) 100%);
+  background-size: 24px 24px, 100% 100%;
+  // Espaciado compacto igual que Proceso y Sedes
+  padding-block: clamp(2.4rem, 4.5vw, 3.5rem);
+  // Aterriza justo debajo del header sticky (68px escritorio / 58px celular)
+  scroll-margin-top: calc(68px + 16px);
+
+  @include down($bp-md) {
+    scroll-margin-top: calc(58px + 14px);
+    padding-block: 2rem;
+  }
+
+  // Halos de luz suaves en movimiento (sin recargar el diseño)
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(55px);
+    will-change: transform;
+  }
+
+  &::before {
+    top: -90px;
+    left: -70px;
+    width: clamp(220px, 32vw, 380px);
+    height: clamp(220px, 32vw, 380px);
+    background: rgba($blue, .22);
+    animation: guarantee-drift-a 14s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    bottom: -100px;
+    right: -70px;
+    width: clamp(210px, 30vw, 350px);
+    height: clamp(210px, 30vw, 350px);
+    background: rgba($green, .24);
+    animation: guarantee-drift-b 16s ease-in-out infinite alternate;
+  }
+
+  // Mantiene el contenido siempre por encima de los halos
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  // ---------- Encabezado compacto (coherente con Proceso y Sedes) ----------
+  &__head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto clamp(1.4rem, 2.8vw, 2.1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    padding: .3rem .85rem;
+    margin-bottom: .75rem;
+    border-radius: $radius-pill;
+    background: rgba($white, .85);
+    border: 1px solid rgba($green, .45);
+    font: 700 .74rem/1.2 $font-display;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: $green-dark;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+    line-height: 1.14;
+    letter-spacing: -.025em;
+    color: $blue-deep;
+    margin: 0 0 .55rem;
+
+    span {
+      color: $blue;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 52px;
+      height: 3.5px;
+      margin: .65rem auto 0;
+      border-radius: $radius-pill;
+      background: linear-gradient(90deg, $blue, $green);
+    }
+  }
+
+  &__lead {
+    font-family: $font-body;
+    font-size: clamp(.92rem, 1.45vw, 1.04rem);
+    line-height: 1.55;
+    color: $gray;
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  // ---------- Cuadrícula de 4 tarjetas ----------
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: clamp(1.4rem, 2.8vw, 2rem);
+
+    @include down($bp-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .9rem;
+    }
+
+    @include down($bp-md) {
+      grid-template-columns: 1fr;
+      gap: .65rem;
+    }
+  }
+
+  // ---------- Tarjeta limpia con acento superior ----------
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: 1.25rem 1.15rem;
+    background: rgba($white, .92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba($blue, .12);
+    border-top: 3.5px solid $blue;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-soft;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+
+    // Alterna el color en las tarjetas pares (2 y 4)
+    &:nth-child(even) {
+      border-top-color: $green;
+
+      .guarantee__icon {
+        background: $green-mist;
+        color: $green-dark;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-4px);
+        border-color: rgba($blue, .28);
+        border-top-color: $blue;
+        box-shadow: 0 16px 30px -18px rgba($blue-deep, .3);
+
+        .guarantee__icon {
+          transform: scale(1.06);
+        }
+      }
+
+      &:nth-child(even):hover {
+        border-color: rgba($green, .45);
+        border-top-color: $green;
+      }
+    }
+
+    // En celular: fila horizontal compacta
+    @include down($bp-md) {
+      flex-direction: row;
+      align-items: center;
+      gap: .85rem;
+      padding: .9rem .95rem;
+      border-top-width: 1.5px;
+      border-left: 3.5px solid $blue;
+      border-radius: $radius-md;
+
+      &:nth-child(even) {
+        border-left-color: $green;
+      }
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: $blue-mist;
+    color: $blue;
+    transition: transform .22s ease;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @include down($bp-md) {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: .28rem;
+    min-width: 0;
+
+    h3 {
+      font-family: $font-display;
+      font-weight: 700;
+      font-size: clamp(.98rem, 1.45vw, 1.08rem);
+      line-height: 1.25;
+      color: $blue-deep;
+      margin: 0;
+    }
+
+    p {
+      font-family: $font-body;
+      font-size: clamp(.84rem, 1.25vw, .9rem);
+      line-height: 1.48;
+      color: $gray;
+      margin: 0;
+    }
+  }
+
+  // ---------- Botones ----------
+  &__cta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .8rem;
+
+    @include down($bp-md) {
+      flex-direction: column;
+      gap: .6rem;
+
+      .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+// Movimiento suave y discreto de los halos de fondo
+@keyframes guarantee-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(45px, 30px, 0) scale(1.08);
+  }
+}
+
+@keyframes guarantee-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-40px, -25px, 0) scale(1.08);
+  }
+}
+
+// Respeta a quienes desactivan animaciones en su sistema
+@media (prefers-reduced-motion: reduce) {
+  .guarantee::before,
+  .guarantee::after {
+    animation: none;
+  }
+
+  .guarantee__card,
+  .guarantee__icon {
+    transition: none;
+  }
+}

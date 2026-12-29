@@ -1,0 +1,29 @@
+<section class="coverage section" id="afiliados">
+  <div class="container coverage__grid">
+    <div class="coverage__intro" appReveal>
+      <h2>Afiliados y socios: tu salud bucal con más beneficios</h2>
+      <ul class="perks">
+        @for (p of perks; track p) { <li>{{ p }}</li> }
+      </ul>
+      <a class="btn btn--green" routerLink="/" fragment="contacto">Quiero afiliarme</a>
+    </div>
+
+    <div class="acc" appReveal [revealDelay]="150">
+      <h3 class="acc__title">¿Qué incluye la cobertura?</h3>
+      @for (b of blocks; track b.title; let i = $index) {
+        <div class="acc__item" [class.is-open]="active() === i">
+          <button type="button" class="acc__head" (click)="toggle(i)"
+                  [attr.aria-expanded]="active() === i" [attr.aria-controls]="'cov-' + i">
+            <span>{{ b.title }}</span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" [id]="'cov-' + i" [attr.hidden]="active() === i ? null : ''">
+            <ul>
+              @for (p of b.points; track p) { <li>{{ p }}</li> }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

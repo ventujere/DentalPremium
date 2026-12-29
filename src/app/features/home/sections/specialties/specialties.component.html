@@ -1,0 +1,62 @@
+<section class="specialties section" id="especialidades">
+  <div class="container">
+    <!-- Encabezado compacto y bien proporcionado -->
+    <header class="specialties__head" appReveal>
+      <h2 class="specialties__title">
+        Conoce nuestras <span>especialidades</span>
+      </h2>
+      <p class="specialties__lead">
+        Cada área cuenta con especialistas dedicados y tecnología moderna para
+        explicarte con claridad cómo cuidaremos tu sonrisa.
+      </p>
+    </header>
+
+    <!-- Cuadrícula de tarjetas -->
+    <div class="specialties__grid">
+      @for (s of specialties; track s.id; let i = $index) {
+        <article class="spec-card" appReveal [revealDelay]="(i % 3) * 90">
+          <!-- Imagen de ejemplo + ícono -->
+          <div class="spec-card__media">
+            @if (s.image) {
+              <img [src]="s.image" [alt]="'Ejemplo de ' + s.title" loading="lazy" />
+            } @else {
+              <div class="spec-card__placeholder" aria-hidden="true">
+                <span>{{ s.icon }}</span>
+              </div>
+            }
+            <span class="spec-card__badge" aria-hidden="true">{{ s.icon }}</span>
+          </div>
+
+          <!-- Contenido explicativo -->
+          <div class="spec-card__body">
+            <div class="spec-card__header">
+              <h3>{{ s.title }}</h3>
+              <p class="spec-card__desc">{{ s.details || s.summary }}</p>
+            </div>
+
+            <!-- Lista de tratamientos ajustada al espacio de la tarjeta -->
+            <div class="spec-card__includes">
+              <span class="spec-card__label">Incluye:</span>
+              <ul class="spec-card__list">
+                @for (t of s.treatments.slice(0, maxVisibleTreatments); track t.name) {
+                  <li>{{ t.name }}</li>
+                }
+                @if (s.treatments.length > maxVisibleTreatments) {
+                  <li class="spec-card__more">
+                    +{{ s.treatments.length - maxVisibleTreatments }} más
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="spec-card__footer">
+              <a [routerLink]="['/especialidades', s.id]" class="btn btn--primary">
+                Explorar {{ s.title }}
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+:host { display: contents; }
+
+.cursor {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  pointer-events: none; opacity: 0; transition: opacity .2s;
+  &.is-on { opacity: 1; }
+  @media (hover: none), (pointer: coarse) { display: none; }
+}
+
+.cursor__tooth {
+  width: 26px; height: 26px; margin: -6px 0 0 -13px;
+  filter: drop-shadow(0 4px 6px rgba(11, 60, 79, .3));
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+  .is-hot & { transform: scale(1.7) rotate(-12deg); }
+  .is-down & { transform: scale(.8); }
+}
+

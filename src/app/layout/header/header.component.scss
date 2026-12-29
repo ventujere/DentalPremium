@@ -1,0 +1,201 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  // Se mantiene fijo arriba al hacer scroll sin flotar sobre el Hero al inicio
+  position: sticky;
+  top: 0;
+  
+  z-index: 800;
+  width: 100%;
+  background: $white;
+  color: $blue-deep;
+  // Sin border-bottom para que se integre naturalmente con el Hero
+  box-shadow: 0 0 0 rgba($blue-deep, 0);
+  transition: box-shadow .25s ease, background .25s ease;
+
+  // Sombra muy suave solo cuando el usuario empieza a bajar por la página
+  &--scrolled {
+    box-shadow: 0 8px 24px -14px rgba($blue-deep, .18);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 68px; // Altura equilibrada acorde a la nueva tipografía
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    transition: height .25s ease;
+
+    @include down($bp-md) {
+      height: 58px;
+      padding-inline: 1rem;
+    }
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none; // Evita que el menú comprima el logo en pantallas pequeñas
+  text-decoration: none;
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    height: 44px;     // Cabe con aire limpio dentro de los 68px del header en escritorio
+    max-width: 220px; // Tope de ancho para no empujar los enlaces de navegación
+    background: transparent;
+    transition: transform .25s ease, opacity .25s ease;
+
+    &:hover {
+      transform: scale(1.03);
+      opacity: .92;
+    }
+
+    img {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain; // Mantiene la proporción horizontal real sin recortar
+    }
+
+    @include down($bp-md) {
+      height: 36px;     // Cabe cómodamente dentro de los 58px del header en celular
+      max-width: 170px;
+    }
+
+    @include down($bp-sm) {
+      height: 32px;
+      max-width: 150px;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+
+  &__link {
+    // Tamaño pequeño-intermedio en armonía con el Hero
+    font: 600 .88rem/1.2 $font-display;
+    letter-spacing: -.01em;
+    position: relative;
+    padding-block: .3rem;
+    color: $blue-deep;
+    transition: color .2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2.5px;
+      border-radius: 3px;
+      background: $green;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    &:hover,
+    &.is-active {
+      color: $blue;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__cta {
+    padding: .58rem 1.2rem;
+    font-size: .86rem;
+    font-weight: 700;
+  }
+
+  // Menú desplegable en tablets y celulares: sólido y pegado a la cabecera
+  @include down($bp-lg) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: $white;
+    box-shadow: 0 18px 30px -18px rgba($blue-deep, .22);
+    padding: .4rem 1.25rem 1.25rem;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: transform .25s ease, opacity .2s ease;
+
+    &--open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    &__link {
+      padding: .78rem 0;
+      border-bottom: 1px solid rgba($blue-mist, .9);
+      font-size: .92rem;
+    }
+
+    &__cta {
+      margin-top: 1rem;
+      text-align: center;
+      width: 100%;
+      padding: .72rem 1rem;
+      font-size: .9rem;
+    }
+  }
+}
+
+.burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba($blue-deep, .12);
+  border-radius: 10px;
+  background: $paper;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background .2s ease;
+
+  span {
+    width: 17px;
+    height: 2px;
+    border-radius: 3px;
+    background: $blue-deep;
+    transition: transform .25s ease, opacity .2s ease;
+  }
+
+  &--open {
+    background: $blue-mist;
+
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  @include down($bp-lg) {
+    display: flex;
+  }
+}

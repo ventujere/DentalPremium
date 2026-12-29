@@ -1,0 +1,37 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container header__bar">
+    <a routerLink="/" class="brand" (click)="close()" aria-label="Dental Premium, ir al inicio">
+      <span class="brand__logo">
+        <img src="assets/images/logo_clinica.png" alt="Clinica Dental" title="Clinica Dental Premium" loading="lazy" width="84" height="84" />
+        
+      </span>
+      
+    </a>
+
+    <nav class="nav" [class.nav--open]="open()" aria-label="Principal">
+      @for (l of links; track l.label) {
+        <a
+          [routerLink]="l.route"
+          [fragment]="l.fragment"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: !l.fragment }"
+          class="nav__link"
+          (click)="close()"
+        >
+          {{ l.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      class="burger"
+      [class.burger--open]="open()"
+      type="button"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      aria-label="Abrir menú"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

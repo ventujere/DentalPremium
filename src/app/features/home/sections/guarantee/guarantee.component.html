@@ -1,0 +1,66 @@
+<section class="guarantee section" id="garantia">
+  <div class="container">
+    <!-- Encabezado coherente con Proceso y Sedes -->
+    <header class="guarantee__head" appReveal>
+      <h2 class="guarantee__title">
+        La garantía de escoger <span>Dental Premium</span>
+      </h2>
+      <p class="guarantee__lead">
+        No solo realizamos tratamientos: te acompañamos antes, durante y después
+        para asegurar resultados duraderos.
+      </p>
+    </header>
+
+    <!-- 4 pilares principales -->
+    <div class="guarantee__grid">
+      @for (r of reasons; track r.title; let i = $index) {
+        <article class="guarantee__card" appReveal [revealDelay]="i * 90">
+          <span class="guarantee__icon" aria-hidden="true">
+            @switch (r.iconKey) {
+              @case ('shield') {
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              }
+              @case ('doctor') {
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  <path d="M12 14v3M10.5 15.5h3" />
+                </svg>
+              }
+              @case ('lab') {
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 3h6M10 3v5l-5.2 9.2A2 2 0 0 0 6.5 20h11a2 2 0 0 0 1.7-2.8L14 8V3" />
+                  <path d="M7.5 14h9" />
+                </svg>
+              }
+              @case ('card') {
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20M6 15h4" />
+                </svg>
+              }
+            }
+          </span>
+
+          <div class="guarantee__body">
+            <h3>{{ r.title }}</h3>
+            <p>{{ r.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Botones globales del sitio -->
+    <!-- <div class="guarantee__cta" appReveal [revealDelay]="160">
+      <a routerLink="/tratamientos" class="btn btn--primary">
+        Explorar nuestros tratamientos
+      </a>
+      <a routerLink="/contacto" class="btn btn--ghost">
+        Solicitar evaluación
+      </a>
+    </div> -->
+  </div>
+</section>

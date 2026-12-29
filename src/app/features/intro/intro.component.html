@@ -1,0 +1,63 @@
+<div class="intro" [class.is-leaving]="leaving()" role="dialog" aria-modal="true"
+     aria-label="Historia de Dental Premium" (click)="next()">
+  <app-floating-teeth [count]="12" />
+  <div class="intro__glow" aria-hidden="true"></div>
+
+  <button class="intro__skip" type="button" (click)="$event.stopPropagation(); finish()">Omitir</button>
+
+  <div class="intro__stage">
+    @for (s of scenes; track $index) {
+      @if ($index === current()) {
+        @switch (s.type) {
+          @case ('brand') {
+            <section class="scene scene--brand">
+              <div class="logo"><img src="assets/images/logo.jpg" alt="" width="220" height="220"></div>
+              <h1 class="brand-title">{{ clinic.name }}</h1>
+              <p class="brand-tag">{{ clinic.tagline }}</p>
+            </section>
+          }
+          @case ('story') {
+            <section class="scene scene--story">
+              <span class="story__label">{{ s.chapter.label }}</span>
+              <i class="story__line" aria-hidden="true"></i>
+              <h2>{{ s.chapter.title }}</h2>
+              <p>{{ s.chapter.text }}</p>
+            </section>
+          }
+          @case ('ortho') {
+            <section class="scene scene--ortho">
+              <p class="ortho__kicker">Sonrisas que cambiaron en ortodoncia</p>
+              <div class="aligner" aria-hidden="true">
+                @for (c of crooked; track $index) {
+                  <span class="aligner__tooth" [style.--r]="c.r" [style.--y]="c.y"><app-tooth-icon color="#FFFFFF" /></span>
+                }
+                <i class="aligner__wire"></i>
+              </div>
+              <blockquote class="quote">
+                <p>“{{ s.story.quote }}”</p>
+                <footer>
+                  <strong>{{ s.story.name }}</strong>
+                  <span>{{ s.story.treatment }} · {{ s.story.duration }}</span>
+                </footer>
+              </blockquote>
+            </section>
+          }
+          @case ('finale') {
+            <section class="scene scene--finale">
+              <h2>Tu sonrisa premium empieza aquí</h2>
+              <button class="btn btn--green" type="button" (click)="$event.stopPropagation(); finish()">Entrar a Dental Premium</button>
+            </section>
+          }
+        }
+      }
+    }
+  </div>
+
+  <div class="intro__progress" aria-hidden="true">
+    @for (s of scenes; track $index) {
+      <span class="seg" [class.is-done]="$index < current()" [class.is-active]="$index === current()"
+            [style.--ms]="s.ms + 'ms'"></span>
+    }
+  </div>
+  <p class="intro__hint" aria-hidden="true">Toca para avanzar</p>
+</div>

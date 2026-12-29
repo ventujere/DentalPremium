@@ -1,0 +1,119 @@
+<section class="process section" id="proceso">
+  <div class="container">
+    <!-- Encabezado compacto -->
+    <header class="process__head" appReveal>
+      <h2 class="process__title">
+        Así es tu camino a una <span>sonrisa sana</span>
+      </h2>
+      <p class="process__lead">
+        Cuatro pasos claros, desde tu primera visita hasta tus controles.
+        Toca cualquier paso para explorar tu recorrido.
+      </p>
+    </header>
+
+    <!-- Cuadrícula interactiva de pasos -->
+    <ol class="steps" aria-label="Pasos de atención en Dental Premium">
+      @for (s of steps; track s.title; let i = $index) {
+        <li
+          class="step"
+          [class.step--active]="activeStep() === i"
+          [class.step--done]="i < activeStep()"
+          appReveal
+          [revealDelay]="i * 90"
+        >
+          <button
+            type="button"
+            class="step__btn"
+            [attr.aria-pressed]="activeStep() === i"
+            (click)="selectStep(i)"
+          >
+            <span class="step__badge" aria-hidden="true">
+              <span class="step__icon">{{ s.icon }}</span>
+              <span class="step__num">
+                @if (i < activeStep()) { ✓ } @else { {{ i + 1 }} }
+              </span>
+            </span>
+
+            <span class="step__body">
+              <strong>{{ s.title }}</strong>
+              <span class="step__text">{{ s.text }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ol>
+
+    <!-- Barra interactiva de progreso y controles compactos -->
+    @if (steps.length) {
+      <div class="process-bar" appReveal [revealDelay]="140">
+        <div class="process-bar__info">
+          <span class="process-bar__counter">
+            Paso {{ activeStep() + 1 }} de {{ steps.length }}
+          </span>
+          <span class="process-bar__name">{{ currentStep().title }}</span>
+        </div>
+
+        <div class="process-bar__track" aria-hidden="true">
+          <span class="process-bar__fill" [style.width.%]="progressPercent()"></span>
+        </div>
+
+        <div class="process-bar__actions">
+          <button
+            type="button"
+            class="process-bar__btn process-bar__btn--ghost"
+            (click)="prevStep()"
+            [disabled]="activeStep() === 0"
+          >
+            ← Anterior
+          </button>
+
+          @if (!isLastStep()) {
+            <button
+              type="button"
+              class="process-bar__btn process-bar__btn--primary"
+              (click)="nextStep()"
+            >
+              Siguiente →
+            </button>
+          } @else {
+            <a routerLink="/contacto" class="process-bar__btn process-bar__btn--cta">
+              Agendar cita →
+            </a>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Marco elegante con el mensaje del doctor representante -->
+    <figure class="director-quote" appReveal [revealDelay]="180">
+      <span class="director-quote__mark" aria-hidden="true">“</span>
+
+      <div class="director-quote__frame">
+        <div class="director-quote__photo">
+          <img
+            src="assets/images/doctor_director.jpg"
+            alt="Director médico de Dental Premium"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="director-quote__content">
+          <span class="director-quote__tag">Mensaje de dirección médica</span>
+          <blockquote>
+            “Cada paciente merece ser escuchado con calma y recibir un plan honesto.
+            Nuestra mayor satisfacción es verlos volver a sonreír sin miedo.”
+          </blockquote>
+          <figcaption class="director-quote__footer">
+            <div class="director-quote__author">
+              <strong>Dr. Nombre del Representante</strong>
+              <span>Director Médico · Dental Premium</span>
+            </div>
+            <a routerLink="/doctores" class="director-quote__link">
+              Conoce al equipo →
+            </a>
+          </figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>

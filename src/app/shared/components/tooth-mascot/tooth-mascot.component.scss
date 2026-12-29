@@ -1,0 +1,16 @@
+:host { --px: 0px; --py: 0px; --smile: 1; display: block; width: min(100%, 440px); margin-inline: auto; }
+
+.mascot { animation: bob 4.5s ease-in-out infinite; }
+svg { width: 100%; height: auto; overflow: visible; }
+
+.shadow { fill: rgba(11, 60, 79, .14); transform-origin: 120px 246px; animation: shadow 4.5s ease-in-out infinite; }
+.pupil { transform: translate(var(--px), var(--py)); transition: transform .12s ease-out; }
+.smile { transform-origin: 120px 138px; transform: scaleY(var(--smile)); transition: transform .2s; }
+.eye { transform-origin: center; transform-box: fill-box; animation: blink 6s infinite; }
+.spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+.s2 { animation-delay: 1.2s; }
+
+@keyframes bob { 50% { transform: translateY(-14px) rotate(1.5deg); } }
+@keyframes shadow { 50% { transform: scaleX(.82); opacity: .6; } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes twinkle { 50% { transform: scale(1.5) rotate(20deg); opacity: .6; } }

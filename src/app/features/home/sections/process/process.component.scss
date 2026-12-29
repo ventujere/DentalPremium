@@ -1,0 +1,612 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.process {
+  background: $white;
+  // Evita scroll horizontal sin afectar el sticky de otras secciones
+  overflow-x: clip;
+  // Espaciado vertical compacto en escritorio y celular
+  padding-block: clamp(2.4rem, 4.5vw, 3.75rem);
+  // Aterriza justo debajo del header sticky (68px escritorio / 58px celular)
+  scroll-margin-top: calc(68px + 16px);
+
+  @include down($bp-md) {
+    scroll-margin-top: calc(58px + 14px);
+    padding-block: 2rem;
+  }
+
+  // ---------- Encabezado compacto ----------
+  &__head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto clamp(1.35rem, 2.8vw, 2.1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+    line-height: 1.14;
+    letter-spacing: -.025em;
+    color: $blue-deep;
+    margin: 0 0 .55rem;
+
+    span {
+      color: $blue;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 52px;
+      height: 3.5px;
+      margin: .65rem auto 0;
+      border-radius: $radius-pill;
+      background: linear-gradient(90deg, $blue, $green);
+    }
+  }
+
+  &__lead {
+    font-family: $font-body;
+    font-size: clamp(.92rem, 1.45vw, 1.04rem);
+    line-height: 1.55;
+    color: $gray;
+    max-width: 52ch;
+    margin: 0;
+  }
+}
+
+// ---------- Cuadrícula de pasos (4 -> 2 -> 1 columna) ----------
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .95rem;
+  align-items: stretch;
+
+  // En tablets: 2 columnas x 2 filas
+  @include down($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+
+  // En celulares: lista horizontal compacta sin espacios sobrantes
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+    gap: .65rem;
+  }
+}
+
+// ---------- Tarjeta interactiva de cada paso ----------
+.step {
+  display: flex;
+  min-width: 0;
+
+  &__btn {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .75rem;
+    padding: 1.15rem .95rem 1.05rem;
+    background: $paper;
+    border: 1.5px solid rgba($blue, .14);
+    border-radius: $radius-lg;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-3px);
+        border-color: rgba($blue, .4);
+        box-shadow: $shadow-soft;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($blue, .45);
+      outline-offset: 2px;
+    }
+  }
+
+  // Estado activo (paso seleccionado por el usuario)
+  &--active {
+    .step__btn {
+      background: $white;
+      border-color: $blue;
+      box-shadow: 0 14px 28px -16px rgba($blue, .45);
+    }
+
+    &:nth-child(even) .step__btn {
+      border-color: $green;
+      box-shadow: 0 14px 28px -16px rgba($green-dark, .38);
+    }
+
+    .step__badge {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba($blue, .18), $shadow-pop;
+    }
+
+    &:nth-child(even) .step__badge {
+      box-shadow: 0 0 0 4px rgba($green, .24), $shadow-pop;
+    }
+  }
+
+  // Estado completado (pasos anteriores al seleccionado)
+  &--done {
+    .step__btn {
+      border-color: rgba($green, .38);
+      background: rgba($green-mist, .45);
+    }
+
+    .step__num {
+      background: $green-dark;
+      color: $white;
+      border-color: $white;
+    }
+  }
+
+  // Contenedor del ícono + número/check flotante
+  &__badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50% 50% 50% 10px;
+    background: $blue;
+    box-shadow: 0 10px 20px -10px rgba($blue, .55);
+    transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s ease;
+  }
+
+  // Alterna el color en los pasos pares (2 y 4)
+  &:nth-child(even) &__badge {
+    background: $green;
+  }
+
+  &__icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  // Burbuja numérica (cambia a ✓ cuando el paso ya fue completado)
+  &__num {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: $white;
+    color: $blue-deep;
+    border: 2px solid $blue-mist;
+    font: 800 .72rem/1 $font-display;
+    box-shadow: 0 3px 8px -2px rgba($blue-deep, .22);
+    transition: background .2s ease, color .2s ease;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 0;
+
+    strong {
+      font-family: $font-display;
+      font-weight: 700;
+      font-size: clamp(.98rem, 1.5vw, 1.08rem);
+      line-height: 1.25;
+      color: $blue-deep;
+    }
+  }
+
+  &__text {
+    font-family: $font-body;
+    font-size: clamp(.84rem, 1.3vw, .9rem);
+    line-height: 1.48;
+    color: $gray;
+  }
+
+  // ---------- Versión horizontal compacta para celulares ----------
+  @include down($bp-md) {
+    &__btn {
+      flex-direction: row;
+      align-items: center;
+      text-align: left;
+      gap: .85rem;
+      padding: .8rem .9rem;
+      border-radius: $radius-md;
+    }
+
+    &__badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px 14px 14px 6px;
+    }
+
+    &__icon {
+      font-size: 1.28rem;
+    }
+
+    &__num {
+      width: 20px;
+      height: 20px;
+      font-size: .68rem;
+      top: -4px;
+      right: -4px;
+    }
+
+    &__body strong {
+      font-size: .95rem;
+    }
+
+    &__text {
+      font-size: .83rem;
+      line-height: 1.42;
+    }
+  }
+}
+
+// ---------- Barra interactiva de progreso y controles ----------
+.process-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: .95rem;
+  padding: .72rem 1rem;
+  background: $paper;
+  border: 1px solid rgba($blue, .12);
+  border-radius: $radius-md;
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    flex: none;
+  }
+
+  &__counter {
+    display: inline-block;
+    padding: .22rem .62rem;
+    border-radius: $radius-pill;
+    background: $blue-mist;
+    color: $blue-deep;
+    font: 700 .76rem/1.2 $font-display;
+    white-space: nowrap;
+  }
+
+  &__name {
+    font: 700 .86rem/1.2 $font-display;
+    color: $blue-deep;
+    white-space: nowrap;
+  }
+
+  &__track {
+    flex: 1;
+    min-width: 90px;
+    height: 7px;
+    border-radius: $radius-pill;
+    background: $blue-mist;
+    overflow: hidden;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: $radius-pill;
+    background: linear-gradient(90deg, $blue 0%, $green 100%);
+    transition: width .32s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex: none;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: .42rem .9rem;
+    border-radius: $radius-pill;
+    font: 700 .8rem/1 $font-display;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease, opacity .2s ease, transform .15s ease;
+
+    &--ghost {
+      background: $white;
+      border: 1px solid rgba($blue-deep, .18);
+      color: $blue-deep;
+
+      &:disabled {
+        opacity: .42;
+        cursor: not-allowed;
+      }
+
+      @media (hover: hover) {
+        &:not(:disabled):hover {
+          border-color: $blue;
+          color: $blue;
+        }
+      }
+    }
+
+    &--primary {
+      background: $blue;
+      border: 1px solid $blue;
+      color: $white;
+
+      @media (hover: hover) {
+        &:hover {
+          background: $blue-deep;
+          border-color: $blue-deep;
+        }
+      }
+    }
+
+    &--cta {
+      background: $green;
+      border: 1px solid $green;
+      color: $blue-deep;
+
+      @media (hover: hover) {
+        &:hover {
+          background: $green-dark;
+          border-color: $green-dark;
+          color: $white;
+        }
+      }
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(.97);
+    }
+  }
+
+  // En celulares se acomoda en 2 filas compactas fáciles de tocar
+  @include down($bp-md) {
+    flex-wrap: wrap;
+    gap: .65rem;
+    padding: .75rem .85rem;
+
+    &__info {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    &__name {
+      font-size: .82rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &__track {
+      width: 100%;
+      flex: none;
+    }
+
+    &__actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    &__btn {
+      min-height: 42px; // Área táctil cómoda en celular
+      font-size: .82rem;
+    }
+  }
+}
+
+// ---------- Marco elegante del doctor (FUERA de .step) ----------
+.director-quote {
+  position: relative;
+  max-width: 880px;
+  margin: clamp(1.5rem, 3.2vw, 2.4rem) auto 0;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem) clamp(1.2rem, 3vw, 2.2rem);
+  border-radius: $radius-lg;
+  // Fondo azul profundo elegante con brillos sutiles de la paleta de marca
+  background-color: $blue-deep;
+  background-image:
+    radial-gradient(circle at 92% 15%, rgba($green, .18) 0%, transparent 45%),
+    radial-gradient(circle at 6% 90%, rgba($blue, .22) 0%, transparent 50%);
+  border: 1px solid rgba($white, .12);
+  box-shadow: 0 22px 44px -22px rgba($blue-deep, .55);
+  overflow: hidden;
+
+  // Franja superior luminosa como marco superior
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $blue 0%, $green 100%);
+  }
+
+  // Marco interior fino para reforzar el efecto de tarjeta enmarcada
+  &__frame {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.6vw, 1.85rem);
+    padding: clamp(.95rem, 2vw, 1.25rem);
+    border-radius: $radius-md;
+    border: 1px solid rgba($white, .12);
+    background: rgba($white, .04);
+  }
+
+  // Comilla decorativa sutil en la esquina derecha
+  &__mark {
+    position: absolute;
+    top: -.35rem;
+    right: 1.15rem;
+    z-index: 0;
+    font: 800 6.5rem/1 $font-display;
+    color: rgba($white, .07);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &__photo {
+    flex: none;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid $white;
+    box-shadow: 0 0 0 4px rgba($green, .38), 0 12px 24px -10px rgba(0, 0, 0, .45);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    min-width: 0;
+    flex: 1;
+
+    blockquote {
+      margin: 0;
+      font-family: $font-body;
+      font-size: clamp(.95rem, 1.6vw, 1.12rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba($white, .94);
+    }
+  }
+
+  &__tag {
+    align-self: flex-start;
+    padding: .22rem .68rem;
+    border-radius: $radius-pill;
+    background: rgba($green, .16);
+    border: 1px solid rgba($green, .4);
+    font: 700 .7rem/1.2 $font-display;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: $green;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem 1.2rem;
+    margin-top: .25rem;
+    padding-top: .7rem;
+    border-top: 1px solid rgba($white, .12);
+  }
+
+  &__author {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font: 700 .94rem/1.25 $font-display;
+      color: $white;
+    }
+
+    span {
+      font-family: $font-body;
+      font-size: .8rem;
+      font-weight: 500;
+      color: rgba($white, .72);
+    }
+  }
+
+  &__link {
+    font: 700 .82rem/1 $font-display;
+    color: $green;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease, transform .2s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: $white;
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  // ---------- Versión compacta para celulares ----------
+  @include down($bp-md) {
+    border-radius: $radius-md;
+    padding: 1rem .9rem;
+    margin-top: 1.35rem;
+
+    &__mark {
+      font-size: 4.5rem;
+      right: .6rem;
+      top: -.2rem;
+    }
+
+    &__frame {
+      flex-direction: column;
+      text-align: center;
+      gap: .85rem;
+      padding: 1rem .85rem;
+    }
+
+    &__photo {
+      width: 78px;
+      height: 78px;
+      border-width: 2.5px;
+      box-shadow: 0 0 0 3px rgba($green, .38), 0 8px 18px -8px rgba(0, 0, 0, .4);
+    }
+
+    &__tag {
+      align-self: center;
+    }
+
+    &__content blockquote {
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    &__footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: .55rem;
+    }
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding-inline: .6rem;
+    }
+  }
+}

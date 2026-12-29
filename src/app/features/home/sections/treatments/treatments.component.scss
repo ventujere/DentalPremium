@@ -1,0 +1,378 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.treatments {
+  background: linear-gradient(180deg, $white 0, $blue-mist 100%);
+
+  // ---------- Encabezado (Title y Lead) ----------
+  &__head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto clamp(2rem, 5vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    padding: .35rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: $radius-pill;
+    background: $green-mist;
+    border: 1px solid rgba($green, .45);
+    font: 700 .85rem $font-display;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: $green-dark;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+    line-height: 1.12;
+    color: $blue-deep;
+    margin: 0 0 1rem;
+
+    span {
+      color: $blue;
+      display: inline-block;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 4px;
+      margin: 1rem auto 0;
+      border-radius: $radius-pill;
+      background: linear-gradient(90deg, $blue, $green);
+    }
+  }
+
+  &__lead {
+    font-size: clamp(.98rem, 1.8vw, 1.18rem);
+    line-height: 1.65;
+    color: $gray;
+    max-width: 56ch;
+    margin: 0;
+
+    strong {
+      color: $blue-deep;
+      font-weight: 700;
+    }
+  }
+
+  @include down($bp-md) {
+    &__head {
+      margin-bottom: 1.6rem;
+    }
+
+    &__eyebrow {
+      font-size: .76rem;
+      padding: .28rem .85rem;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ---------- Estructura principal (Layout responsivo) ----------
+.layout {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 2rem;
+  align-items: start;
+
+  // En tablets: reducimos la barra lateral para dar más aire al panel
+  @include down($bp-lg) {
+    grid-template-columns: 270px 1fr;
+    gap: 1.4rem;
+  }
+
+  // En celulares: una sola columna
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.side {
+  position: sticky;
+  top: 1.5rem; // Espacio superior cómodo (ya sin header fijo)
+  min-width: 0; // Clave para evitar desbordamiento horizontal en Grid
+
+  @include down($bp-md) {
+    position: static;
+  }
+}
+
+// ---------- Buscador ----------
+.search {
+  display: block;
+
+  input {
+    width: 100%;
+    padding: .95rem 1.25rem;
+    margin-bottom: 1rem;
+    font: 400 1rem $font-body; // 1rem (16px) evita zoom automático en iPhone
+    color: $blue-deep;
+    border: 2px solid rgba($blue, .25);
+    border-radius: $radius-pill;
+    background: $white;
+    box-shadow: $shadow-soft;
+    transition: border-color .25s ease, box-shadow .25s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $blue;
+      box-shadow: 0 0 0 4px rgba($blue, .18);
+    }
+
+    @include down($bp-md) {
+      padding: .85rem 1.15rem;
+      margin-bottom: .85rem;
+    }
+  }
+}
+
+// ---------- Pestañas de especialidades ----------
+.tabs {
+  display: grid;
+  gap: .5rem;
+
+  // En celulares: carrusel horizontal suave estilo app móvil
+  @include down($bp-md) {
+    display: flex;
+    gap: .6rem;
+    overflow-x: auto;
+    padding: .2rem .1rem .75rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    // Oculta la barra de scroll fea manteniendo el deslizamiento táctil
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    li {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+.tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .8rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  background: rgba($white, .75);
+  border: 2px solid transparent;
+  border-radius: $radius-md;
+  font: 700 1rem $font-display;
+  color: $blue-deep;
+  transition: background .25s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+
+  &:hover {
+    background: $white;
+    transform: translateX(4px);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: $blue-mist;
+    font-size: 1.25rem;
+  }
+
+  &__text {
+    display: grid;
+    line-height: 1.2;
+
+    small {
+      font: 400 .82rem $font-body;
+      color: $gray;
+    }
+  }
+
+  &.is-active {
+    background: $blue;
+    color: $white;
+    border-color: $blue;
+    box-shadow: $shadow-pop;
+
+    .tab__icon {
+      background: rgba($white, .22);
+    }
+
+    small {
+      color: rgba($white, .85);
+    }
+  }
+
+  // Versión compacta para celulares
+  @include down($bp-md) {
+    width: auto;
+    white-space: nowrap; // Evita que el nombre de la especialidad se parta en dos líneas
+    padding: .6rem .9rem;
+    gap: .65rem;
+    border-radius: $radius-pill;
+    font-size: .92rem;
+
+    &:hover {
+      transform: none; // En móvil no necesitamos el desplazamiento lateral
+    }
+
+    &__icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+    }
+
+    &__text small {
+      font-size: .75rem;
+    }
+  }
+}
+
+// ---------- Panel de resultados ----------
+.panel {
+  min-width: 0; // Evita desbordamiento en Grid
+  background: $white;
+  border-radius: $radius-lg;
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  box-shadow: $shadow-soft;
+  border-top: 8px solid $green;
+  min-height: 420px;
+
+  &__head {
+    margin-bottom: 1.1rem;
+
+    h3 {
+      font: 600 clamp(1.35rem, 3vw, 2rem) $font-serif;
+      margin-bottom: .25em;
+    }
+
+    p {
+      color: $gray;
+      margin: 0;
+      font-size: clamp(.94rem, 1.5vw, 1rem);
+    }
+  }
+
+  @include down($bp-md) {
+    min-height: auto;
+    border-radius: $radius-md;
+    border-top-width: 6px;
+    padding: 1.2rem 1rem;
+  }
+}
+
+.list {
+  display: grid;
+}
+
+// ---------- Cada tratamiento individual ----------
+.item {
+  display: flex;
+  justify-content: space-between;
+  // 'flex-end' alinea el botón con la parte inferior (a la par del subtítulo/descripción).
+  // Si lo prefieres justo a la mitad del bloque de texto, cámbialo por 'center'.
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid $blue-mist;
+  animation: itemIn .45s ease both;
+
+  // Contenedor del texto apilado (título + descripción + etiqueta)
+  > div {
+    flex: 1;       // Ocupa todo el espacio disponible a la izquierda
+    min-width: 0;  // Permite que el texto salte de línea sin empujar el botón
+  }
+
+  h4 {
+    margin: 0 0 .2em;
+    font-size: clamp(1.02rem, 2vw, 1.2rem);
+    color: $blue-deep;
+  }
+
+  p {
+    margin: 0;
+    color: $gray;
+    font-size: clamp(.88rem, 1.6vw, .96rem);
+    line-height: 1.45;
+  }
+
+  &__tag {
+    display: inline-block;
+    margin-top: .45rem;
+    padding: .18rem .75rem;
+    border-radius: $radius-pill;
+    background: $green-mist;
+    font: 600 .8rem $font-display;
+    color: $green-dark;
+  }
+
+  &__cta {
+    flex: none;           // Evita que el botón se encoja o se deforme
+    white-space: nowrap;  // Mantiene la palabra "Agendar" en una sola línea
+    padding: .6rem 1.35rem;
+    cursor: pointer;
+    border-radius: $radius-pill;
+    border: 2px solid $blue;
+    background: transparent;
+    color: $blue-dark;
+    font: 700 .95rem $font-display;
+    transition: background .25s ease, color .25s ease, transform .2s ease;
+
+    &:hover {
+      background: $blue;
+      color: $white;
+    }
+
+    &:active {
+      transform: scale(.97);
+    }
+  }
+
+  // En celulares: mantenemos el botón a la derecha, pero lo hacemos más compacto
+  @include down($bp-md) {
+    gap: .75rem;
+    padding: 1rem 0;
+
+    &__cta {
+      padding: .48rem .95rem;
+      font-size: .85rem;
+    }
+  }
+}
+
+.empty {
+  padding: 2rem 0;
+  text-align: center;
+  color: $gray;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

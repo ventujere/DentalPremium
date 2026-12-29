@@ -1,0 +1,213 @@
+<section class="locations section" id="sedes">
+  <div class="container">
+    <!-- Encabezado claro y compacto -->
+    <header class="locations__head" appReveal>
+      <span class="locations__eyebrow">Encuéntranos cerca de ti</span>
+      <h2 class="locations__title">
+        Nuestras <span>sedes</span>
+      </h2>
+      <p class="locations__lead">
+        Elige la sede más cercana para revisar la dirección, los horarios de
+        atención y la ruta exacta en el mapa.
+      </p>
+    </header>
+
+    @if (activeSede(); as current) {
+      <!-- Selector rápido por pestañas (visible en tablets y celulares) -->
+      @if (sedes.length > 1) {
+        <div class="locations__tabs" role="tablist" aria-label="Seleccionar sede">
+          @for (s of sedes; track s.id; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="locations__tab"
+              [class.locations__tab--active]="activeIndex() === i"
+              [attr.aria-selected]="activeIndex() === i"
+              [attr.aria-controls]="'sede-panel-' + s.id"
+              (click)="selectSede(i)"
+            >
+              {{ s.name }}
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Contenedor principal: lista de sedes + mapa interactivo -->
+      <div class="locations__layout">
+        <!-- Columna de información de las sedes -->
+        <div class="locations__list" appReveal>
+          @for (s of sedes; track s.id; let i = $index) {
+            <article
+              class="sede-card"
+              [id]="'sede-panel-' + s.id"
+              [class.sede-card--active]="activeIndex() === i"
+            >
+              <!-- Cabecera tocable para activar esta sede en el mapa (escritorio) -->
+              <button
+                type="button"
+                class="sede-card__select"
+                [attr.aria-pressed]="activeIndex() === i"
+                (click)="selectSede(i)"
+              >
+                <span class="sede-card__title-wrap">
+                  <span class="sede-card__index" aria-hidden="true">{{ i + 1 }}</span>
+                  <span class="sede-card__name">{{ s.name }}</span>
+                </span>
+                <span class="sede-card__status">
+                  @if (activeIndex() === i) { En mapa } @else { Ver mapa }
+                </span>
+              </button>
+
+              <!-- Datos informativos de la sede -->
+              <ul class="sede-card__details">
+                <li class="sede-card__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"
+                    />
+                    <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  <div class="sede-card__info">
+                    <span class="sede-card__label">Dirección</span>
+                    <span class="sede-card__value">{{ s.address }}</span>
+                  </div>
+                </li>
+
+                @if (s.reference) {
+                  <li class="sede-card__row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 11v5M12 8h.01" />
+                    </svg>
+                    <div class="sede-card__info">
+                      <span class="sede-card__label">Referencia</span>
+                      <span class="sede-card__value">{{ s.reference }}</span>
+                    </div>
+                  </li>
+                }
+
+                @if (s.hours) {
+                  <li class="sede-card__row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                    </svg>
+                    <div class="sede-card__info">
+                      <span class="sede-card__label">Horario de atención</span>
+                      <span class="sede-card__value">{{ s.hours }}</span>
+                    </div>
+                  </li>
+                }
+
+                @if (s.phone) {
+                  <li class="sede-card__row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
+                      />
+                    </svg>
+                    <div class="sede-card__info">
+                      <span class="sede-card__label">Teléfono</span>
+                      <a [href]="formatPhoneHref(s.phone)" class="sede-card__phone">
+                        {{ s.phone }}
+                      </a>
+                    </div>
+                  </li>
+                }
+              </ul>
+
+              <!-- Acción informativa únicamente: abrir ruta en Google Maps -->
+              <div class="sede-card__actions">
+                <a
+                  [href]="getDirectionsUrl(s.address, s.mapsUrl)"
+                  target="_blank"
+                  rel="noopener"
+                  class="sede-card__directions"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 11 22 2l-9 19-2-8-8-2Z"
+                    />
+                  </svg>
+                  Cómo llegar en Google Maps
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+
+        <!-- Columna del mapa responsivo -->
+        <div class="locations__map-card" appReveal [revealDelay]="120">
+          <div class="locations__map-head">
+            <div class="locations__map-meta">
+              <span class="locations__map-dot" aria-hidden="true"></span>
+              <span class="locations__map-title">{{ current.name }}</span>
+            </div>
+
+            <a
+              [href]="getDirectionsUrl(current.address, current.mapsUrl)"
+              target="_blank"
+              rel="noopener"
+              class="locations__map-open"
+            >
+              Abrir mapa
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M14 5h5v5M10 14 19 5M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="locations__map-frame">
+            @if (activeMapUrl(); as safeUrl) {
+              <iframe
+                [src]="safeUrl"
+                [title]="'Mapa de ubicación de ' + current.name"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            } @else {
+              <div class="locations__map-empty">
+                <p>Abre la ubicación exacta de <strong>{{ current.name }}</strong> en Google Maps.</p>
+                <a
+                  [href]="getDirectionsUrl(current.address, current.mapsUrl)"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn--primary"
+                >
+                  Ver en Google Maps
+                </a>
+              </div>
+            }
+          </div>
+
+          <p class="locations__map-caption">
+            {{ current.address }}
+          </p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

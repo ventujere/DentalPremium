@@ -1,0 +1,48 @@
+<section class="hero" id="inicio">
+  <div class="container hero__grid">
+    <!-- Columna de texto (arriba en móvil, izquierda en escritorio) -->
+    <div class="hero__content" appReveal>
+      <h1 class="hero__title">
+        Cuidamos tu Sonrisa con <span>Excelencia</span>
+      </h1>
+
+      <h3 class="hero__lead">
+        Estamos Comprometidos con tu Bienestar Dental, ofreciendo lo mejor para ti
+      </h3>
+
+      <!-- Botones principales de acción -->
+      <div class="hero__actions">
+        <a routerLink="/contacto" class="btn btn--primary hero__btn">
+          Agendar cita ahora
+        </a>
+        <a routerLink="/especialidades" class="btn btn--ghost hero__btn">
+          Ver especialidades
+        </a>
+      </div>
+
+      <!-- Indicadores rápidos de confianza -->
+      <ul class="hero__trust" aria-label="Beneficios principales">
+        <li>✓ 2 años de garantía</li>
+        <li>✓ Especialistas por área</li>
+        <li>✓ Facilidades de pago</li>
+      </ul>
+    </div>
+
+    <!-- Columna de imagen (abajo en móvil, derecha en escritorio) -->
+    <div class="hero__media" appReveal [revealDelay]="120">
+      <div class="hero__frame">
+        <img
+          src="assets/images/clinica.jpg"
+          alt="Atención odontológica especializada en Dental Premium"
+          fetchpriority="high"
+        />
+      </div>
+
+      <!-- Tarjeta flotante sutil de respaldo -->
+      <div class="hero__badge">
+        <strong>+5,000</strong>
+        <span>Pacientes atendidos</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,617 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.detail {
+  // Valores por defecto del tema
+  --spec-accent: #{$blue};
+  --spec-accent-dark: #{$blue-deep};
+  --spec-soft: #{$blue-mist};
+  --spec-hero: linear-gradient(135deg, #{$blue-mist} 0%, #{$white} 100%);
+
+  // ---------- Diseños independientes por especialidad ----------
+  &[data-theme='estetica'] {
+    --spec-accent: #C7922B;
+    --spec-accent-dark: #4A3510;
+    --spec-soft: #FDF6E7;
+    --spec-hero: linear-gradient(135deg, #FDF6E7 0%, #{$white} 100%);
+  }
+
+  &[data-theme='ortodoncia'] {
+    --spec-accent: #{$blue};
+    --spec-accent-dark: #{$blue-deep};
+    --spec-soft: #{$blue-mist};
+    --spec-hero: linear-gradient(135deg, #{$blue-mist} 0%, #E7F7FA 100%);
+  }
+
+  &[data-theme='periodoncia'],
+  &[data-theme='evaluacion'] {
+    --spec-accent: #{$green-dark};
+    --spec-accent-dark: #144A34;
+    --spec-soft: #{$green-mist};
+    --spec-hero: linear-gradient(135deg, #{$green-mist} 0%, #{$white} 100%);
+  }
+
+  &[data-theme='odontopediatria'] {
+    --spec-accent: #E66C4C;
+    --spec-accent-dark: #6D2918;
+    --spec-soft: #FFF1EC;
+    --spec-hero: linear-gradient(135deg, #FFF1EC 0%, #{$white} 100%);
+  }
+
+  &[data-theme='endodoncia'],
+  &[data-theme='cirugia'] {
+    --spec-accent: #3B6FD4;
+    --spec-accent-dark: #1A3163;
+    --spec-soft: #EEF3FC;
+    --spec-hero: linear-gradient(135deg, #EEF3FC 0%, #{$white} 100%);
+  }
+
+  // ---------- Hero de la especialidad ----------
+  &__hero {
+    background: var(--spec-hero);
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+    border-bottom: 1px solid rgba($blue-deep, .08);
+  }
+
+  &__hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: clamp(1.8rem, 4vw, 3.5rem);
+
+    @include down($bp-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font: 700 .9rem $font-display;
+    color: var(--spec-accent);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .95rem;
+    margin-bottom: .9rem;
+    border-radius: $radius-pill;
+    background: $white;
+    border: 1px solid var(--spec-accent);
+    color: var(--spec-accent-dark);
+    font: 700 .82rem $font-display;
+    margin-left: .8rem;
+
+    @include down($bp-sm) {
+      display: table;
+      margin-left: 0;
+    }
+  }
+
+  &__hero-copy {
+    h1 {
+      font-family: $font-serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--spec-accent-dark);
+      margin: 0 0 .8rem;
+    }
+  }
+
+  &__tagline {
+    font: 700 clamp(1.02rem, 1.9vw, 1.2rem)/1.4 $font-display;
+    color: var(--spec-accent);
+    margin: 0 0 .8rem;
+  }
+
+  &__intro {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: $gray;
+    margin: 0 0 1.6rem;
+    max-width: 55ch;
+  }
+
+  &__hero-media {
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-soft;
+    border: 5px solid $white;
+    background: var(--spec-soft);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__hero-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 5rem;
+  }
+
+  // ---------- Bloques: Incluye y Beneficios ----------
+  &__split {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 1.8rem;
+
+    @include down($bp-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__panel {
+    background: $white;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: $radius-lg;
+    border: 1px solid rgba($blue-deep, .1);
+    box-shadow: $shadow-soft;
+
+    h2 {
+      font-family: $font-serif;
+      font-size: 1.5rem;
+      color: var(--spec-accent-dark);
+      margin: 0 0 1.2rem;
+    }
+
+    &--accent {
+      background: var(--spec-soft);
+      border-color: transparent;
+    }
+  }
+
+  &__treatments {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .9rem;
+
+    li {
+      padding-left: 1rem;
+      border-left: 3px solid var(--spec-accent);
+
+      strong {
+        display: block;
+        color: $blue-deep;
+        font-size: 1rem;
+      }
+
+      span {
+        font-size: .92rem;
+        color: $gray;
+      }
+    }
+  }
+
+  &__benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .85rem;
+
+    li {
+      position: relative;
+      padding-left: 1.6rem;
+      font-size: .96rem;
+      line-height: 1.5;
+      color: var(--spec-accent-dark);
+      font-weight: 600;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--spec-accent);
+        font-weight: 800;
+      }
+    }
+  }
+
+  // ---------- Procedimiento paso a paso ----------
+  &__procedure-wrap {
+    background: $paper;
+  }
+
+  &__subhead {
+    text-align: center;
+    margin-bottom: 2.2rem;
+
+    span {
+      display: inline-block;
+      font: 700 .82rem $font-display;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--spec-accent);
+      margin-bottom: .4rem;
+    }
+
+    h2 {
+      font-family: $font-serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      color: var(--spec-accent-dark);
+      margin: 0;
+    }
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+
+    @include down($bp-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ---------- Cierre CTA ----------
+  &__final-cta {
+    text-align: center;
+    margin-top: 3rem;
+    padding: clamp(1.8rem, 4vw, 2.8rem);
+    background: var(--spec-soft);
+    border-radius: $radius-lg;
+
+    h3 {
+      font-family: $font-serif;
+      font-size: 1.6rem;
+      color: var(--spec-accent-dark);
+      margin: 0 0 .5rem;
+    }
+
+    p {
+      color: $gray;
+      margin: 0 0 1.4rem;
+    }
+  }
+}
+
+.step-card {
+  background: $white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+  border: 1px solid rgba($blue-deep, .08);
+
+  &__img {
+    aspect-ratio: 16 / 10;
+    background: var(--spec-soft);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__num {
+    font: 700 2.6rem $font-serif;
+    color: var(--spec-accent);
+    opacity: .6;
+  }
+
+  &__body {
+    padding: 1.3rem;
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--spec-accent-dark);
+      margin: 0 0 .45rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: $gray;
+    }
+  }
+}
+
+// ---------- Módulo Interactivo ----------
+.interactive {
+  background: $white;
+  border: 2px solid var(--spec-soft);
+  border-radius: $radius-lg;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: $shadow-soft;
+
+  &__head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 2rem;
+
+    h2 {
+      font-family: $font-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--spec-accent-dark);
+      margin: .4rem 0 .5rem;
+    }
+
+    p {
+      color: $gray;
+      margin: 0;
+    }
+  }
+
+  &__tag {
+    display: inline-block;
+    padding: .25rem .85rem;
+    border-radius: $radius-pill;
+    background: var(--spec-soft);
+    color: var(--spec-accent-dark);
+    font: 700 .78rem $font-display;
+    text-transform: uppercase;
+  }
+}
+
+// Modo A: Deslizador
+.slider-demo {
+  max-width: 640px;
+  margin: 0 auto;
+
+  &__stage {
+    position: relative;
+    height: 220px;
+    border-radius: $radius-md;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    border: 2px solid var(--spec-soft);
+  }
+
+  &__before,
+  &__after {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__after {
+    border-right: 4px solid var(--spec-accent);
+  }
+
+  &__label {
+    position: absolute;
+    bottom: .8rem;
+    padding: .25rem .7rem;
+    border-radius: $radius-pill;
+    background: rgba($blue-deep, .75);
+    color: $white;
+    font-size: .78rem;
+    font-weight: 700;
+
+    &--left { left: .8rem; }
+    &--right { right: .8rem; }
+  }
+
+  &__control {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-align: center;
+    font: 700 .9rem $font-display;
+    color: var(--spec-accent-dark);
+
+    input[type='range'] {
+      width: 100%;
+      accent-color: var(--spec-accent);
+      cursor: pointer;
+    }
+  }
+}
+
+.tooth-preview {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: 700 1.25rem $font-serif;
+
+  &--before { background: #EFE6D5; color: #6B5C43; }
+  &--after { background: #FFFFFF; color: #C7922B; }
+}
+
+// Modo B: Brackets
+.braces-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+
+  &__controls {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  &__label {
+    display: block;
+    font: 700 .9rem $font-display;
+    color: $blue-deep;
+    margin-bottom: .5rem;
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+    .pill {
+      padding: .5rem 1rem;
+      border-radius: $radius-pill;
+      border: 2px solid rgba($blue, .25);
+      background: $white;
+      font: 600 .88rem $font-display;
+      cursor: pointer;
+
+      &.is-active {
+        background: var(--spec-accent);
+        border-color: var(--spec-accent);
+        color: $white;
+      }
+    }
+  }
+
+  &__swatches {
+    display: flex;
+    gap: .65rem;
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid $white;
+      box-shadow: 0 0 0 2px rgba($blue-deep, .2);
+      cursor: pointer;
+
+      &.is-active {
+        box-shadow: 0 0 0 3px var(--spec-accent-dark);
+        transform: scale(1.12);
+      }
+    }
+  }
+
+  &__preview {
+    background: var(--spec-soft);
+    padding: 1.6rem;
+    border-radius: $radius-md;
+    text-align: center;
+
+    p {
+      margin: 1.2rem 0 0;
+      font-size: .92rem;
+      color: $blue-deep;
+    }
+  }
+}
+
+.braces-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  padding: 1rem 0;
+
+  &__wire {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 50%;
+    height: 3px;
+    background: #8D9AA6;
+    z-index: 2;
+  }
+
+  &__tooth {
+    position: relative;
+    width: 52px;
+    height: 64px;
+    background: $white;
+    border-radius: 10px 10px 18px 18px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba($blue-deep, .12);
+  }
+
+  &__bracket {
+    position: relative;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #B8C4CE;
+    border: 4px solid $blue;
+
+    &.is-ceramic {
+      background: #F7F9FA;
+    }
+  }
+}
+
+// Modo C: Asistente de casos
+.guide-demo {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  align-items: start;
+
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+
+  &__options {
+    display: grid;
+    gap: .65rem;
+  }
+
+  &__btn {
+    text-align: left;
+    padding: .9rem 1.1rem;
+    border-radius: $radius-md;
+    border: 2px solid rgba($blue-deep, .12);
+    background: $white;
+    font: 600 .94rem $font-display;
+    color: $blue-deep;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+
+    &.is-active {
+      border-color: var(--spec-accent);
+      background: var(--spec-soft);
+      color: var(--spec-accent-dark);
+    }
+  }
+
+  &__result {
+    padding: 1.5rem;
+    border-radius: $radius-md;
+    background: var(--spec-soft);
+    border-left: 5px solid var(--spec-accent);
+
+    h3 {
+      margin: 0 0 .5rem;
+      color: var(--spec-accent-dark);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: $gray;
+      line-height: 1.55;
+    }
+  }
+
+  &__meta {
+    display: inline-block;
+    padding: .3rem .8rem;
+    border-radius: $radius-pill;
+    background: $white;
+    font: 700 .82rem $font-display;
+    color: var(--spec-accent-dark);
+  }
+}

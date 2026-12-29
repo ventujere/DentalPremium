@@ -1,0 +1,45 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.contact { background: linear-gradient(180deg, $blue-mist 0, $white 100%); }
+.grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2.2rem; align-items: start;
+  @include down($bp-md) { grid-template-columns: 1fr; } }
+
+.team { display: grid; gap: 1rem; h3 { font: 600 1.6rem $font-serif; margin: 0 0 .2rem; } }
+.person { display: flex; gap: 1rem; padding: 1.2rem 1.3rem; background: $white; border-radius: $radius-md; box-shadow: $shadow-soft; border-left: 6px solid $green;
+  &:nth-child(odd) { border-left-color: $blue; }
+  &__avatar { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%; background: $blue-deep; color: $white; font: 600 1.5rem $font-serif; }
+  &__info { display: grid; gap: .1rem; strong { font: 700 1.15rem $font-display; } span { color: $gray; } small { color: $green-dark; font-weight: 700; } }
+  &__actions { display: flex; gap: .6rem; margin-top: .6rem; } }
+.link { padding: .4rem 1rem; border-radius: $radius-pill; border: 2px solid $blue; font: 700 .9rem $font-display; color: $blue-dark;
+  transition: background .25s, color .25s; &:hover { background: $blue; color: $white; }
+  &--wa { background: #25D366; border-color: #25D366; color: $white; &:hover { background: #1DA851; border-color: #1DA851; } } }
+
+.card { background: $white; border-radius: $radius-lg; box-shadow: $shadow-soft; border-top: 8px solid $blue; padding: clamp(1.4rem, 4vw, 2.4rem); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem;
+  @include down($bp-sm) { grid-template-columns: 1fr; }
+  &__title { grid-column: 1 / -1; font: 600 1.6rem $font-serif; margin: 0; }
+  &__error { margin: 0; padding: .9rem 1.1rem; border-radius: $radius-sm; background: #FDECEC; border: 2px solid #D64545; font-weight: 600;
+    a { text-decoration: underline; color: $blue-dark; } } }
+
+.field { display: grid; gap: .35rem; align-content: start; font-weight: 700;
+  &--full { grid-column: 1 / -1; }
+  > span { font-family: $font-display; }
+  input[type='text'], input[type='tel'], input[type='email'], input[type='date'], select, textarea { width: 100%; padding: .85rem 1rem; font: 400 1rem $font-body; color: $blue-deep;
+    border: 2px solid rgba($blue, .25); border-radius: $radius-sm; background: $paper; transition: border-color .2s, box-shadow .2s;
+    &:focus { outline: none; border-color: $blue; box-shadow: 0 0 0 4px rgba($blue, .18); } }
+  &__error { color: #B42A2A; font-weight: 600; }
+  &__hint { color: $gray; font-weight: 400; padding-top: .6rem; } }
+
+.slots { display: flex; flex-wrap: wrap; gap: .45rem; }
+.slot { padding: .5rem .9rem; border-radius: $radius-pill; border: 2px solid rgba($blue, .3); background: $paper; cursor: pointer; font: 600 .92rem $font-display; color: $blue-deep;
+  transition: background .2s, color .2s; &:hover { border-color: $blue; } &.is-active { background: $blue; border-color: $blue; color: $white; } }
+
+.check { display: flex; align-items: flex-start; gap: .7rem; font-size: .95rem; cursor: pointer; input { width: 20px; height: 20px; margin-top: .2rem; accent-color: $blue; flex: none; } }
+
+button[disabled] { opacity: .65; cursor: progress; transform: none; }
+
+.done { display: grid; justify-items: center; text-align: center; gap: .8rem; padding: 1.5rem 0;
+  &__check { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: $green; color: $white; font-size: 2.4rem; animation: pop .6s cubic-bezier(.3, 1.6, .5, 1); }
+  h3 { font: 600 1.8rem $font-serif; margin: 0; } p { margin: 0; color: $gray; } }
+@keyframes pop { from { transform: scale(0); } }

@@ -1,0 +1,50 @@
+<section class="blog section" id="novedades">
+  <div class="container">
+    <app-section-heading title="Novedades y publicaciones"
+      lead="Lo último que compartimos en nuestras redes: consejos, casos y noticias de la clínica." />
+
+    <div class="filters" role="group" aria-label="Filtrar por red social" appReveal>
+      @for (n of networks; track n.id) {
+        <button type="button" class="chip" [class.is-active]="filter() === n.id" (click)="filter.set(n.id)">{{ n.label }}</button>
+      }
+    </div>
+
+    @if (featured(); as f) {
+      <a class="featured" [href]="f.url" target="_blank" rel="noopener" appReveal>
+        <div class="cover" [attr.data-net]="f.network">
+          @if (f.image) { <img [src]="f.image" [alt]="f.title" loading="lazy"> }
+          <span class="net">{{ label(f.network) }}</span>
+        </div>
+        <div class="featured__body">
+          <span class="cat">{{ f.category }} · {{ f.date | date: 'd MMM y' }}</span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.excerpt }}</p>
+          <span class="more">Ver publicación →</span>
+        </div>
+      </a>
+    }
+
+    <div class="grid">
+      @for (p of rest(); track p.id; let i = $index) {
+        <a class="post" [href]="p.url" target="_blank" rel="noopener" appReveal [revealDelay]="(i % 3) * 100">
+          <div class="cover cover--sm" [attr.data-net]="p.network">
+            @if (p.image) { <img [src]="p.image" [alt]="p.title" loading="lazy"> }
+            <span class="net">{{ label(p.network) }}</span>
+          </div>
+          <div class="post__body">
+            <span class="cat">{{ p.category }} · {{ p.date | date: 'd MMM y' }}</span>
+            <h4>{{ p.title }}</h4>
+            <p>{{ p.excerpt }}</p>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="follow" appReveal>
+      <span>Síguenos:</span>
+      <a [href]="clinic.social.instagram" target="_blank" rel="noopener">Instagram</a>
+      <a [href]="clinic.social.facebook" target="_blank" rel="noopener">Facebook</a>
+      <a [href]="clinic.social.tiktok" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</section>

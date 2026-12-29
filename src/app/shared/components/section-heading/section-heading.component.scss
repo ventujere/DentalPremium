@@ -1,0 +1,4 @@
+@use 'variables' as *;
+.heading { margin-bottom: clamp(2rem, 4vw, 3.2rem); max-width: 720px;
+  &--center { margin-inline: auto; text-align: center; .lead { margin-inline: auto; } } }
+.lead { font-size: 1.2rem; color: $gray; }

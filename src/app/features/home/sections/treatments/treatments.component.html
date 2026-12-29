@@ -1,0 +1,64 @@
+<section class="treatments section" id="tratamientos">
+  <div class="container">
+    <!-- Encabezado mejorado para el título y el lead -->
+    <header class="treatments__head" appReveal>
+
+      <h2 class="treatments__title">
+        Todos los tratamientos, <span>en un solo centro</span>
+      </h2>
+
+      <p class="treatments__lead">
+        <strong>Más de {{ total }} tratamientos</strong> organizados por especialidad.
+        Busca el que necesitas o explora por área.
+      </p>
+    </header>
+
+    <div class="layout" appReveal>
+      <div class="side">
+        <label class="search">
+          <span class="visually-hidden">Buscar tratamiento</span>
+          <input type="search" placeholder="Buscar: endodoncia, brackets, limpieza…" [value]="query()"
+            (input)="query.set($any($event.target).value)">
+        </label>
+        <ul class="tabs" role="tablist" aria-label="Especialidades">
+          @for (s of specialties; track s.id) {
+          <li>
+            <button type="button" role="tab" class="tab" [class.is-active]="!query() && s.id === activeId()"
+              [attr.aria-selected]="!query() && s.id === activeId()" (click)="choose(s.id)">
+              <span class="tab__icon" aria-hidden="true">{{ s.icon }}</span>
+              <span class="tab__text">{{ s.title }}<small>{{ s.treatments.length }} tratamientos</small></span>
+            </button>
+          </li>
+          }
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" aria-live="polite">
+        <header class="panel__head">
+          @if (query()) {
+          <h3>{{ items().length }} resultado(s) para “{{ query() }}”</h3>
+          } @else {
+          <h3>{{ active().title }}</h3>
+          <p>{{ active().summary }}</p>
+          }
+        </header>
+
+        <ul class="list">
+          @for (t of items(); track t.specialtyId + t.name) {
+          <li class="item">
+            <div>
+              <h4>{{ t.name }}</h4>
+              <p>{{ t.description }}</p>
+              @if (query()) { <span class="item__tag">{{ t.specialty }}</span> }
+            </div>
+            <button type="button" class="item__cta" (click)="book(t.specialtyId)"
+              [attr.aria-label]="'Agendar ' + t.name">Agendar</button>
+          </li>
+          } @empty {
+          <li class="empty">No encontramos ese tratamiento. Escríbenos y te orientamos.</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

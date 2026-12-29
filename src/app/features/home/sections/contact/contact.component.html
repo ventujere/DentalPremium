@@ -1,0 +1,125 @@
+<section class="contact section" id="contacto">
+  <div class="container">
+    <app-section-heading title="Agenda tu cita con nuestro equipo"
+      lead="Habla directamente con el personal que te atenderá o completa el formulario: tu solicitud llega al sistema de la clínica con el doctor, la fecha y el horario que elijas." />
+
+    <div class="grid">
+      <aside class="team" appReveal>
+        <h3>Personal de atención</h3>
+        @for (s of staff; track s.id) {
+          <article class="person">
+            <span class="person__avatar" aria-hidden="true">{{ s.name.charAt(0) }}</span>
+            <div class="person__info">
+              <strong>{{ s.name }}</strong>
+              <span>{{ s.role }}</span>
+              <small>{{ sedeName(s.sedeId) }} · {{ s.schedule }}</small>
+              <div class="person__actions">
+                <a class="link link--wa" [href]="staffWhatsapp(s)" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="link" [href]="'tel:' + s.phone.replace(' ', '')">Llamar</a>
+              </div>
+            </div>
+          </article>
+        }
+      </aside>
+
+      <div class="card" appReveal [revealDelay]="150">
+        @if (status() === 'ok') {
+          <div class="done" role="status">
+            <span class="done__check" aria-hidden="true">✓</span>
+            <h3>¡Solicitud enviada!</h3>
+            <p>Recibimos tu solicitud (código <strong>{{ confirmationId() }}</strong>). Nuestro personal te contactará para confirmar tu cita.</p>
+            <button type="button" class="btn btn--ghost" (click)="reset()">Agendar otra cita</button>
+          </div>
+        } @else {
+          <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <h3 class="form__title">Reserva tu cita</h3>
+
+            <label class="field">
+              <span>Nombre completo</span>
+              <input type="text" formControlName="patientName" autocomplete="name">
+              @if (show('patientName')) { <small class="field__error">Escribe tu nombre (mínimo 3 letras).</small> }
+            </label>
+            <label class="field">
+              <span>Teléfono o WhatsApp</span>
+              <input type="tel" formControlName="phone" autocomplete="tel">
+              @if (show('phone')) { <small class="field__error">Escribe un número válido, solo dígitos.</small> }
+            </label>
+            <label class="field field--full">
+              <span>Correo (opcional)</span>
+              <input type="email" formControlName="email" autocomplete="email">
+              @if (show('email')) { <small class="field__error">Revisa el formato del correo.</small> }
+            </label>
+
+            <label class="field">
+              <span>Sede</span>
+              <select formControlName="sedeId">
+                <option value="">Elige una sede</option>
+                @for (s of sedes; track s.id) { <option [value]="s.id">{{ s.name }}</option> }
+              </select>
+              @if (show('sedeId')) { <small class="field__error">Elige una sede.</small> }
+            </label>
+            <label class="field">
+              <span>Especialidad</span>
+              <select formControlName="specialtyId">
+                <option value="">Elige una especialidad</option>
+                @for (s of specialties; track s.id) { <option [value]="s.id">{{ s.title }}</option> }
+              </select>
+              @if (show('specialtyId')) { <small class="field__error">Elige una especialidad.</small> }
+            </label>
+
+            <label class="field field--full">
+              <span>Doctor</span>
+              <select formControlName="doctorId">
+                <option value="">{{ doctors().length ? 'Elige un doctor' : 'No hay doctores para esa combinación' }}</option>
+                @for (d of doctors(); track d.id) { <option [value]="d.id">{{ d.name }} · {{ d.title }}</option> }
+              </select>
+              @if (show('doctorId')) { <small class="field__error">Elige un doctor.</small> }
+            </label>
+
+            <label class="field">
+              <span>Fecha</span>
+              <input type="date" formControlName="date" [min]="minDate">
+              @if (dateError()) { <small class="field__error">{{ dateError() }}</small> }
+              @else if (show('date')) { <small class="field__error">Elige una fecha.</small> }
+            </label>
+            <div class="field">
+              <span>Horario</span>
+              @if (slots().length) {
+                <div class="slots" role="group" aria-label="Horarios disponibles">
+                  @for (t of slots(); track t) {
+                    <button type="button" class="slot" [class.is-active]="form.controls.time.value === t" (click)="setTime(t)">{{ t }}</button>
+                  }
+                </div>
+              } @else {
+                <small class="field__hint">Elige primero un doctor para ver sus horarios.</small>
+              }
+              @if (show('time')) { <small class="field__error">Elige un horario.</small> }
+            </div>
+
+            <label class="field field--full">
+              <span>Comentario</span>
+              <textarea rows="3" formControlName="comment" placeholder="Cuéntanos qué molestia o tratamiento te interesa"></textarea>
+            </label>
+
+            <label class="check field--full">
+              <input type="checkbox" formControlName="consent">
+              <span>Autorizo que Dental Premium use estos datos para gestionar mi cita.</span>
+            </label>
+            @if (show('consent')) { <small class="field__error field--full">Debes autorizar el uso de tus datos.</small> }
+
+            <button class="btn btn--primary field--full" type="submit" [disabled]="status() === 'sending'">
+              {{ status() === 'sending' ? 'Enviando…' : 'Solicitar cita' }}
+            </button>
+
+            @if (status() === 'error') {
+              <p class="form__error field--full" role="alert">
+                No pudimos enviar tu solicitud al sistema. Puedes
+                <a [href]="whatsappFallback()" target="_blank" rel="noopener">enviarla por WhatsApp</a> o volver a intentarlo.
+              </p>
+            }
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

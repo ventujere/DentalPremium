@@ -1,0 +1,50 @@
+<section class="about section" id="nosotros">
+  <!-- Capa decorativa del fondo animado (nace transparente arriba para empalmar con Hero) -->
+  <div class="about__bg" aria-hidden="true"></div>
+
+  <div class="container about__grid">
+    <!-- Columna principal: encabezado, valores y botón de historia -->
+    <div class="about__main">
+      <header class="about__head" appReveal>
+        <h2 class="about__title">
+          Un centro odontológico especializado, <span>cerca de ti</span>
+        </h2>
+        <p class="about__lead">
+          Reunimos diagnóstico, especialidades y seguimiento para que resuelvas todo tu
+          tratamiento con el mismo equipo.
+        </p>
+      </header>
+
+      <ul class="values">
+        @for (v of values; track v.title; let i = $index) {
+          <li class="value-card" appReveal [revealDelay]="i * 120">
+            <h3>{{ v.title }}</h3>
+            <p>{{ v.text }}</p>
+          </li>
+        }
+      </ul>
+
+      <button type="button" class="btn btn--ghost story-btn" (click)="replayStory()">
+        Ver la historia de nuestra clínica
+      </button>
+    </div>
+
+    <!-- Columna lateral: métricas con animación CountUp -->
+    <aside class="facts" appReveal [revealDelay]="150" aria-label="Datos clave de la clínica">
+      <div class="fact fact--blue">
+        <span class="fact__num" [appCountUp]="treatmentCount">0</span>
+        <span class="fact__label">tratamientos disponibles</span>
+      </div>
+
+      <div class="fact fact--green">
+        <span class="fact__num" [appCountUp]="2">0</span>
+        <span class="fact__label">años de garantía en todos los tratamientos</span>
+      </div>
+
+      <div class="fact fact--deep">
+        <span class="fact__num" [appCountUp]="sedeCount">0</span>
+        <span class="fact__label">sedes y {{ doctorCount }} especialistas a tu servicio</span>
+      </div>
+    </aside>
+  </div>
+</section>

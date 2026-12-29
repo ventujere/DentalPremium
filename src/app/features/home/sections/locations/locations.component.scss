@@ -1,0 +1,558 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.locations {
+  background: linear-gradient(180deg, $paper 0%, $white 100%);
+  overflow-x: clip;
+  padding-block: clamp(2.2rem, 4vw, 3.25rem);
+  // Aterriza justo debajo del header sticky (68px escritorio / 58px celular)
+  scroll-margin-top: calc(68px + 16px);
+
+  @include down($bp-md) {
+    scroll-margin-top: calc(58px + 14px);
+    padding-block: 2rem;
+  }
+
+  // ---------- Encabezado compacto ----------
+  &__head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto clamp(1.4rem, 2.8vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    padding: .3rem .85rem;
+    margin-bottom: .75rem;
+    border-radius: $radius-pill;
+    background: $blue-mist;
+    border: 1px solid rgba($blue, .22);
+    font: 700 .74rem/1.2 $font-display;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: $blue-deep;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+    line-height: 1.14;
+    letter-spacing: -.025em;
+    color: $blue-deep;
+    margin: 0 0 .55rem;
+
+    span {
+      color: $blue;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 52px;
+      height: 3.5px;
+      margin: .65rem auto 0;
+      border-radius: $radius-pill;
+      background: linear-gradient(90deg, $blue, $green);
+    }
+  }
+
+  &__lead {
+    font-family: $font-body;
+    font-size: clamp(.92rem, 1.45vw, 1.04rem);
+    line-height: 1.55;
+    color: $gray;
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  // ---------- Pestañas compactas (solo visibles en tablet y celular) ----------
+  &__tabs {
+    display: none;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    padding: .35rem;
+    border-radius: $radius-pill;
+    background: $blue-mist;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include down($bp-lg) {
+      display: flex;
+    }
+
+    @media (max-width: 420px) {
+      border-radius: $radius-md;
+      padding: .3rem;
+    }
+  }
+
+  &__tab {
+    flex: 1;
+    min-width: fit-content;
+    min-height: 44px; // Área cómoda para tocar con el pulgar
+    padding: .5rem .9rem;
+    border: 0;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: $blue-deep;
+    font: 700 .86rem/1.2 $font-display;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+
+    &--active {
+      background: $white;
+      color: $blue;
+      box-shadow: 0 6px 14px -8px rgba($blue-deep, .35);
+    }
+
+    @media (max-width: 420px) {
+      border-radius: $radius-sm;
+      font-size: .82rem;
+      padding: .45rem .65rem;
+    }
+  }
+
+  // ---------- Cuadrícula principal (Lista + Mapa) ----------
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: clamp(1.25rem, 2.5vw, 1.85rem);
+    // CAMBIO CLAVE: evita que el mapa se estire al alto total de todas las tarjetas
+    align-items: start;
+
+    @include down($bp-lg) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0; // Impide que la columna desborde el ancho en celular
+  }
+
+  // ---------- Tarjeta contenedora del mapa ----------
+  &__map-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    // En escritorio acompaña al scroll justo debajo del header sticky (68px)
+    position: sticky;
+    top: calc(68px + 1.5rem);
+    background: $white;
+    border-radius: $radius-lg;
+    border: 1px solid rgba($blue, .16);
+    box-shadow: $shadow-soft;
+    overflow: hidden;
+
+    // En tablet y celular fluye normal debajo de la tarjeta
+    @include down($bp-lg) {
+      position: static;
+    }
+
+    @include down($bp-md) {
+      border-radius: $radius-md;
+    }
+  }
+
+  &__map-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem .95rem;
+    background: $white;
+    border-bottom: 1px solid rgba($blue, .1);
+  }
+
+  &__map-meta {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  &__map-dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $green;
+    box-shadow: 0 0 0 4px rgba($green, .2);
+  }
+
+  &__map-title {
+    font: 700 .88rem/1.2 $font-display;
+    color: $blue-deep;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__map-open {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 34px;
+    padding: .3rem .72rem;
+    border-radius: $radius-pill;
+    background: $blue-mist;
+    color: $blue-deep;
+    font: 700 .78rem/1 $font-display;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: $blue;
+        color: $white;
+      }
+    }
+
+    @include down($bp-md) {
+      min-height: 38px;
+      padding-inline: .8rem;
+    }
+  }
+
+  // CAMBIO CLAVE: proporción panorámica fija y tope de altura en escritorio
+  &__map-frame {
+    position: relative;
+    width: 100%;
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: 300px;
+    max-height: 390px; // Nunca crecerá más allá de 390px en escritorio
+    background: $blue-mist;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    // Mantiene exactamente tu comportamiento probado en tablet y celular
+    @include down($bp-lg) {
+      max-height: none;
+      aspect-ratio: 16 / 10;
+      min-height: 320px;
+    }
+
+    @include down($bp-md) {
+      aspect-ratio: 4 / 3;
+      min-height: 290px; // Evita recortar los controles y la tarjeta de Google Maps
+    }
+
+    @media (max-width: 420px) {
+      min-height: 280px;
+    }
+  }
+
+  &__map-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    padding: 1.5rem;
+    text-align: center;
+    color: $blue-deep;
+
+    p {
+      margin: 0;
+      font-size: .94rem;
+      line-height: 1.5;
+      max-width: 34ch;
+    }
+  }
+
+  &__map-caption {
+    margin: 0;
+    padding: .6rem .95rem;
+    background: $paper;
+    border-top: 1px solid rgba($blue, .08);
+    font: 500 .8rem/1.4 $font-body;
+    color: $gray;
+    overflow-wrap: break-word;
+  }
+}
+
+// ---------- Tarjeta de cada sede (compacta e interactiva en escritorio) ----------
+.sede-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: .82rem 1.15rem;
+  background: $white;
+  border-radius: $radius-md;
+  border: 1.5px solid rgba($blue, .12);
+  box-shadow: 0 8px 20px -16px rgba($blue-deep, .18);
+  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
+
+  // En escritorio, las sedes inactivas se muestran colapsadas para equilibrar el alto con el mapa
+  &:not(.sede-card--active) {
+    .sede-card__select {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .sede-card__details,
+    .sede-card__actions {
+      display: none;
+    }
+  }
+
+  // Indicación visual al pasar el mouse sobre otra sede en escritorio
+  @media (hover: hover) {
+    &:not(.sede-card--active):hover {
+      border-color: rgba($blue, .35);
+      background: $paper;
+
+      .sede-card__status {
+        background: $blue;
+        color: $white;
+        border-color: $blue;
+      }
+    }
+  }
+
+  &--active {
+    gap: .75rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: $radius-lg;
+    border-color: $blue;
+    box-shadow: 0 18px 34px -20px rgba($blue, .4);
+
+    .sede-card__index {
+      background: $blue;
+      color: $white;
+    }
+
+    .sede-card__status {
+      background: $green-mist;
+      color: $green-dark;
+      border-color: rgba($green, .45);
+    }
+  }
+
+  // En tablet y celular solo se muestra la tarjeta de la pestaña activa (sin cambios)
+  @include down($bp-lg) {
+    display: none;
+    gap: .8rem;
+    padding: 1rem;
+    border-radius: $radius-md;
+
+    &--active {
+      display: flex;
+      padding: 1rem;
+      border-radius: $radius-md;
+    }
+  }
+
+  // Cabecera interactiva para seleccionar sede en escritorio
+  &__select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    width: 100%;
+    padding: 0 0 .65rem;
+    border: 0;
+    border-bottom: 1px solid rgba($blue, .1);
+    background: none;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+
+    @include down($bp-lg) {
+      cursor: default;
+      pointer-events: none; // En móvil el cambio se hace desde las pestañas superiores
+      padding-bottom: .65rem;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($blue, .4);
+      outline-offset: 4px;
+      border-radius: $radius-sm;
+    }
+  }
+
+  &__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-width: 0;
+  }
+
+  &__index {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: $blue-mist;
+    color: $blue-deep;
+    font: 800 .85rem/1 $font-display;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    line-height: 1.25;
+    color: $blue-deep;
+    overflow-wrap: break-word;
+  }
+
+  &__status {
+    flex: none;
+    padding: .24rem .62rem;
+    border-radius: $radius-pill;
+    border: 1px solid rgba($blue, .22);
+    background: $paper;
+    color: $blue-deep;
+    font: 700 .72rem/1.2 $font-display;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+
+  // Lista limpia de datos (Dirección, Referencia, Horario, Teléfono)
+  &__details {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .62rem;
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    min-width: 0;
+
+    svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      margin-top: .18rem;
+      color: $blue;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: .08rem;
+    min-width: 0;
+  }
+
+  &__label {
+    font: 700 .7rem/1.2 $font-display;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: $gray;
+  }
+
+  &__value {
+    font: 500 .88rem/1.4 $font-body;
+    color: $blue-deep;
+    overflow-wrap: break-word;
+  }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    font: 700 .92rem/1.35 $font-display;
+    color: $blue;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        color: $green-dark;
+        text-decoration: underline;
+      }
+    }
+
+    @include down($bp-md) {
+      min-height: 36px; // Más fácil de tocar en celular
+    }
+  }
+
+  // Botón informativo: Cómo llegar en Google Maps
+  &__actions {
+    margin-top: .05rem;
+  }
+
+  &__directions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 42px;
+    padding: .6rem 1.1rem;
+    border-radius: $radius-pill;
+    border: 1.5px solid rgba($blue, .25);
+    background: $blue-mist;
+    color: $blue-deep;
+    font: 700 .85rem/1 $font-display;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      color: $blue;
+      transition: color .2s ease;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: $blue;
+        border-color: $blue;
+        color: $white;
+
+        svg {
+          color: $white;
+        }
+      }
+    }
+
+    &:active {
+      background: $blue;
+      color: $white;
+
+      svg {
+        color: $white;
+      }
+    }
+  }
+}

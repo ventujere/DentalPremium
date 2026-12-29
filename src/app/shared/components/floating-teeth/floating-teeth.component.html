@@ -1,0 +1,11 @@
+<div class="layer" aria-hidden="true">
+  @for (t of teeth; track $index) {
+    <span class="tooth"
+          [style.left.%]="t.x" [style.top.%]="t.y"
+          [style.width.px]="t.size" [style.height.px]="t.size"
+          [style.--depth]="t.depth" [style.--rot]="t.rot + 'deg'"
+          [style.animation-delay.s]="t.delay">
+      <app-tooth-icon [color]="t.color" />
+    </span>
+  }
+</div>

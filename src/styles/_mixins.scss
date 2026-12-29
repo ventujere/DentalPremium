@@ -1,0 +1,28 @@
+@use 'variables' as *;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: $bp - 1px) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: min(100% - 2.5rem, $container);
+  margin-inline: auto;
+}
+
+@mixin section-space {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}

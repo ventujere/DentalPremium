@@ -1,0 +1,228 @@
+<section class="detail" [attr.data-theme]="specialty().id">
+  <!-- 1. Hero propio de la especialidad -->
+  <div class="detail__hero">
+    <div class="container detail__hero-grid">
+      <div class="detail__hero-copy" appReveal>
+        <a routerLink="/especialidades" class="detail__back">← Volver a especialidades</a>
+        <span class="detail__badge">{{ specialty().icon }} Especialidad clínica</span>
+        <h1>{{ specialty().title }}</h1>
+        <p class="detail__tagline">{{ detail().tagline }}</p>
+        <p class="detail__intro">{{ detail().fullDescription }}</p>
+        <div class="detail__hero-actions">
+          <button type="button" class="btn btn--primary" (click)="bookNow()">
+            Agendar evaluación en {{ specialty().title }}
+          </button>
+        </div>
+      </div>
+
+      <div class="detail__hero-media" appReveal [revealDelay]="120">
+        @if (specialty().image) {
+          <img [src]="specialty().image" [alt]="specialty().title" />
+        } @else {
+          <div class="detail__hero-placeholder" aria-hidden="true">
+            <span>{{ specialty().icon }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Qué incluye + Beneficios -->
+  <div class="section">
+    <div class="container detail__split">
+      <div class="detail__panel" appReveal>
+        <h2>¿Qué incluye esta especialidad?</h2>
+        <ul class="detail__treatments">
+          @for (t of specialty().treatments; track t.name) {
+            <li>
+              <strong>{{ t.name }}</strong>
+              <span>{{ t.description }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="detail__panel detail__panel--accent" appReveal [revealDelay]="100">
+        <h2>Beneficios principales</h2>
+        <ul class="detail__benefits">
+          @for (b of detail().benefits; track b) {
+            <li>{{ b }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Procedimiento paso a paso con imágenes -->
+  <div class="section detail__procedure-wrap">
+    <div class="container">
+      <header class="detail__subhead" appReveal>
+        <span>Paso a paso</span>
+        <h2>¿Cómo se realiza el procedimiento?</h2>
+      </header>
+
+      <div class="detail__steps">
+        @for (step of detail().procedure; track step.title; let i = $index) {
+          <article class="step-card" appReveal [revealDelay]="i * 100">
+            <div class="step-card__img">
+              @if (step.image) {
+                <img [src]="step.image" [alt]="step.title" loading="lazy" />
+              } @else {
+                <span class="step-card__num" aria-hidden="true">0{{ i + 1 }}</span>
+              }
+            </div>
+            <div class="step-card__body">
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Zona interactiva personalizada según la especialidad -->
+  <div class="section">
+    <div class="container">
+      <div class="interactive" appReveal>
+        <div class="interactive__head">
+          <span class="interactive__tag">Experiencia interactiva</span>
+          <h2>{{ detail().interactiveTitle }}</h2>
+          <p>{{ detail().interactiveSubtitle }}</p>
+        </div>
+
+        @switch (detail().interactiveMode) {
+          <!-- MODO A: Deslizador Antes / Después (Estética) -->
+          @case ('slider') {
+            <div class="slider-demo">
+              <div class="slider-demo__stage">
+                <div class="slider-demo__before">
+                  @if (detail().beforeImage) {
+                    <img [src]="detail().beforeImage" alt="Antes del tratamiento" />
+                  } @else {
+                    <div class="tooth-preview tooth-preview--before">Tono natural inicial</div>
+                  }
+                  <span class="slider-demo__label slider-demo__label--left">Antes</span>
+                </div>
+
+                <div class="slider-demo__after" [style.width.%]="sliderValue()">
+                  @if (detail().afterImage) {
+                    <img [src]="detail().afterImage" alt="Después del tratamiento" />
+                  } @else {
+                    <div class="tooth-preview tooth-preview--after">Sonrisa más luminosa ✨</div>
+                  }
+                  <span class="slider-demo__label slider-demo__label--right">Después</span>
+                </div>
+              </div>
+
+              <label class="slider-demo__control">
+                <span>Desliza para comparar ({{ sliderValue() }}%)</span>
+                <input
+                  type="range"
+                  min="10"
+                  max="90"
+                  [value]="sliderValue()"
+                  (input)="onSliderInput($event)"
+                />
+              </label>
+            </div>
+          }
+
+          <!-- MODO B: Simulador de brackets (Ortodoncia) -->
+          @case ('braces') {
+            <div class="braces-demo">
+              <div class="braces-demo__controls">
+                <div>
+                  <span class="braces-demo__label">1. Tipo de bracket:</span>
+                  <div class="braces-demo__pills">
+                    @for (b of bracketTypes; track b.id) {
+                      <button
+                        type="button"
+                        class="pill"
+                        [class.is-active]="selectedBracket().id === b.id"
+                        (click)="selectedBracket.set(b)"
+                      >
+                        {{ b.label }}
+                      </button>
+                    }
+                  </div>
+                </div>
+
+                <div>
+                  <span class="braces-demo__label">2. Color de ligas:</span>
+                  <div class="braces-demo__swatches">
+                    @for (c of bandColors; track c.name) {
+                      <button
+                        type="button"
+                        class="swatch"
+                        [style.background]="c.hex"
+                        [class.is-active]="selectedBand().name === c.name"
+                        [attr.aria-label]="c.name"
+                        (click)="selectedBand.set(c)"
+                      ></button>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vista previa visual del bracket seleccionado -->
+              <div class="braces-demo__preview">
+                <div class="braces-visual">
+                  <span class="braces-visual__wire"></span>
+                  @for (tooth of [1, 2, 3, 4]; track tooth) {
+                    <div class="braces-visual__tooth">
+                      <span
+                        class="braces-visual__bracket"
+                        [class.is-ceramic]="selectedBracket().id !== 'metal'"
+                        [style.borderColor]="selectedBand().hex"
+                      ></span>
+                    </div>
+                  }
+                </div>
+                <p>
+                  <strong>{{ selectedBracket().label }} · {{ selectedBand().name }}:</strong>
+                  {{ selectedBracket().note }}
+                </p>
+              </div>
+            </div>
+          }
+
+          <!-- MODO C: Asistente interactivo de casos -->
+          @case ('guide') {
+            <div class="guide-demo">
+              <div class="guide-demo__options">
+                @for (opt of detail().guideOptions; track opt.label; let i = $index) {
+                  <button
+                    type="button"
+                    class="guide-demo__btn"
+                    [class.is-active]="selectedOptionIndex() === i"
+                    (click)="selectedOptionIndex.set(i)"
+                  >
+                    {{ opt.label }}
+                  </button>
+                }
+              </div>
+
+              @if (activeGuideOption(); as res) {
+                <div class="guide-demo__result">
+                  <h3>{{ res.resultTitle }}</h3>
+                  <p>{{ res.resultText }}</p>
+                  <span class="guide-demo__meta">Duración estimada: {{ res.estimatedVisits }}</span>
+                </div>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <!-- Cierre con botón final para agendar -->
+      <div class="detail__final-cta" appReveal>
+        <h3>¿Listo para dar el primer paso?</h3>
+        <p>Agenda tu cita de evaluación y recibe un plan diseñado especialmente para ti.</p>
+        <button type="button" class="btn btn--primary" (click)="bookNow()">
+          Agendar cita de {{ specialty().title }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
